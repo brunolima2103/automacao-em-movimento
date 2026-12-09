@@ -7,7 +7,7 @@ const ENQUETE_CAMPOS = {
   perfil: 'entry.2050795858',
   facilidade: 'entry.855487596',
   entendimento_sensores: 'entry.417063239',
-  entendimento_manutencao: 'entry.2006657320',
+  baloes: 'entry.2006657320',
   recomendacao: 'entry.254514323',
   recursos: 'entry.1724160834',
   interesse: 'entry.1944296422',
@@ -45,7 +45,7 @@ const ENQUETE_CAMPOS = {
     ev.preventDefault();
     const fd = new FormData(form);
     if (fd.get('_honey')) return;
-    const obrig = ['perfil', 'facilidade', 'entendimento_sensores', 'entendimento_manutencao', 'interesse', 'recomendacao'];
+    const obrig = ['perfil', 'facilidade', 'entendimento_sensores', 'baloes', 'interesse', 'recomendacao'];
     const falta = obrig.filter(n => !fd.get(n));
     if (falta.length) {
       status.textContent = 'Responda as perguntas obrigatórias (1, 2, 3, 4, 6 e 7) antes de enviar.';
