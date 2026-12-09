@@ -7,13 +7,13 @@
   <meta name="description" content="Explore uma esteira didática com Arduino: simulador interativo, visão computacional, código, animação 3D e arquivos para construir o projeto Automação em Movimento.">
   <title>Automação em Movimento | Aprenda. Simule. Construa.</title>
   <link rel="icon" type="image/svg+xml" href="icone.svg">
-  <link rel="stylesheet" href="estilos.css?v=20261209e">
-  <script defer src="materiais.js?v=20261209e"></script>
-  <script defer src="modelos.js?v=20261209e"></script>
-  <script defer src="simulador.js?v=20261209e"></script>
-  <script defer src="visualizador.js?v=20261209e"></script>
-  <script defer src="app.js?v=20261209e"></script>
-  <script defer src="enquete.js?v=20261209e"></script>
+  <link rel="stylesheet" href="estilos.css?v=20261209f">
+  <script defer src="materiais.js?v=20261209f"></script>
+  <script defer src="modelos.js?v=20261209f"></script>
+  <script defer src="simulador.js?v=20261209f"></script>
+  <script defer src="visualizador.js?v=20261209f"></script>
+  <script defer src="app.js?v=20261209f"></script>
+  <script defer src="enquete.js?v=20261209f"></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -46,7 +46,7 @@
     </div>
     <aside class="sim-controls panel" aria-label="Controles do simulador">
       <div class="control-heading"><h3>Painel de comando</h3><label class="sound-toggle"><input type="checkbox" id="sound"> som</label></div>
-      <div class="control-block add-block"><span class="field-label">Adicionar uma peça</span><div class="piece-buttons"><button id="piece-low"><span class="piece-icon low"></span> Azul baixa</button><button id="piece-high"><span class="piece-icon high"></span> Vermelha alta</button></div><div class="piece-buttons secondary-pieces"><button id="piece-low-red">Vermelha baixa</button><button id="piece-high-blue">Azul alta</button></div><label class="check-line"><input type="checkbox" id="demo" checked> Alimentação automática (azul e vermelha)</label></div>
+      <div class="control-block add-block"><span class="field-label">Adicionar uma peça</span><div class="piece-buttons"><button id="piece-low"><span class="piece-icon low"></span> Azul · segue reto</button><button id="piece-high"><span class="piece-icon high"></span> Vermelha · vai à rampa</button></div><label class="check-line"><input type="checkbox" id="demo" checked> Alimentação automática (azul e vermelha)</label></div>
       <div class="command-buttons"><button id="start" class="machine-button start"><span>▶</span> INICIAR<small>A2 · comando i</small></button><button id="stop" class="machine-button stop"><span>■</span> PARAR<small>A1 · comando p</small></button></div>
       <button id="emergency" class="emergency"><span class="mushroom"></span><span id="emergency-text">EMERGÊNCIA<small>A0 · botão com trava</small></span></button>
       <div class="control-block"><label class="label-row" for="speed">Velocidade <output id="speed-value">80 mm/s</output></label><input id="speed" type="range" min="10" max="150" value="80"><div class="range-labels"><span>10 mm/s</span><span>150 mm/s</span></div></div>

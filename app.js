@@ -21,8 +21,6 @@
   $('camera-auto').addEventListener('change',e=>{sim.cameraAuto=e.target.checked;sim.log(e.target.checked?'Resposta automática da câmera simulada ativada.':'Câmera automática desligada. Envie d<n> ou s<n> pela serial antes do ponto de abertura.');});
   $('piece-low').addEventListener('click',()=>{sim.addPiece(false,'azul');beep(600,.03);});
   $('piece-high').addEventListener('click',()=>{sim.addPiece(true,'vermelha');beep(850,.03);});
-  $('piece-low-red').addEventListener('click',()=>sim.addPiece(false,'vermelha'));
-  $('piece-high-blue').addEventListener('click',()=>sim.addPiece(true,'azul'));
   $('demo').addEventListener('change',e=>{sim.demo=e.target.checked;if(sim.demo){sim.feedDistance=sim.gap;toast('Alimentação automática ativada. Inicie a esteira.');}});
   $('clear-pieces').addEventListener('click',()=>{sim.clearPieces();sim.log('Peças e bloqueio do sensor retirados.');toast('Peças retiradas.');});
   $('empty-pallets').addEventListener('click',()=>{sim.emptyPallets();sim.log('Paletes esvaziados. Contadores de saídas e peças na esteira preservados.');toast('Os dois paletes foram esvaziados.');});
@@ -138,10 +136,11 @@
       rounded(428,67,71,52,7,sim.mode==='camera'?'#b6cba6':'#d9e1ce','#a3b494');rounded(442,80,37,22,3,'#466255');ctx.beginPath();ctx.arc(460,91,7,0,Math.PI*2);ctx.fillStyle='#a6c2ac';ctx.fill();
       label('CÂMERA',463,52,sim.mode==='camera'?'#4e7841':'#a0ad93',small,'center');
       gateVisual+=(Number(sim.gate)-gateVisual)*.13;
-      ctx.save();ctx.translate(529,151);ctx.rotate(gateVisual*.64);rounded(0,0,11,93,3,'#d29564','#ad7448');ctx.restore();
-      ctx.beginPath();ctx.arc(534,148,11,0,Math.PI*2);ctx.fillStyle='#e2bc8b';ctx.fill();ctx.strokeStyle='#9d794e';ctx.stroke();
+      // Palheta: em repouso fica encostada na borda de cima, paralela à correia; ao abrir, gira na diagonal e guia a peça para a rampa.
+      ctx.save();ctx.translate(522,153);ctx.rotate(gateVisual*.66);rounded(0,-5,128,10,3,'#d29564','#ad7448');ctx.restore();
+      ctx.beginPath();ctx.arc(522,153,10,0,Math.PI*2);ctx.fillStyle='#e2bc8b';ctx.fill();ctx.strokeStyle='#9d794e';ctx.stroke();
       label('PALHETA',589,120,'#a58051',small,'center');
-      for(const p of sim.pieces){if(p.x< -167||p.x>330)continue;let x=360+p.x*1.35,y=198;if(p.divert&&p.x>125)y+=Math.min(1,(p.x-125)/145)*125;drawPiece(p,x,y,false);}
+      for(const p of sim.pieces){if(p.x< -167||p.x>330)continue;let x=360+p.x*1.35,y=198;if(p.divert&&p.x>150)y+=Math.min(1,(p.x-150)/120)*125;drawPiece(p,x,y,false);}
       if(sim.blocked){rounded(338,181,47,35,3,'#c27b56','#a65b3c');label('×',362,207,'#fff0df',28,'center');}
       label('ENTRADA',137,297,'#7e9471',small);label('SAÍDA RETA',827,297,'#5f8476',small,'center');label('RAMPA LATERAL',757,365,'#9c875e',small,'center');
       label('→',195,203,'#8eab99',25);label('→',803,203,'#8eab99',25);
@@ -178,7 +177,7 @@
     {id:'motor',title:'Motor da correia · M1',top:{b:[110,58],a:[97,171]},side:{b:[115,95],a:[145,227]}},
     {id:'ir',title:'Sensores IR · D9 e D10',top:{b:[360,335],a:[360,274]},side:{b:[250,330],a:[358,225]}},
     {id:'cam',title:'Câmera · visão',top:{b:[300,40],a:[428,92]},side:{b:[720,55],a:[584,96]}},
-    {id:'gate',title:'Palheta · motor Y',top:{b:[735,95],a:[545,150]},side:{b:[735,160],a:[690,232]}}
+    {id:'gate',title:'Palheta · motor Y',top:{b:[735,95],a:[600,153]},side:{b:[735,160],a:[690,232]}}
   ];
   balloonBox.innerHTML=BALLOONS.map(b=>`<div class="balloon" data-b="${b.id}"><strong>${b.title}</strong><span></span></div>`).join('');
   const nomeCor=c=>c==='vermelha'?'vermelha':c==='verde'?'verde':'azul';
