@@ -1,0 +1,111 @@
+ESTEIRA DIDÁTICA - PEÇAS EM ABS E FIXAÇÕES EM MDF (revisão 5.4)
+
+Revisão 5.4: o Arduino passa para o alto do pórtico da câmera, em cima do suporte da webcam.
+  - 2 paredes WP entram nos rasgos 3 x 10 que já existem no tampo TC (cola branca).
+  - Webcam de cara para baixo no TC, lente na janela. A plataforma PA encaixa no alto das paredes, encosta nas
+    costas da webcam e o toco da articulação (8,7 x 14,5) entra no furo de 9 x 14,8.
+  - UNO + CNC Shield sobre 4 torres de 12 mm (4 anéis EA colados cada, 16 anéis). Porcas M3 nos sextavados da
+    PA (gota de cola), 4x M3 x 16. USB do UNO voltado para o lado do motor da correia.
+  - Saem: base BE e o suporte lateral (SB, SV, SG). A travessa x = 450 continua com os M3 x 16 originais.
+  - Os fios dos motores e sensores descem pela perna do pórtico: confira o comprimento dos cabos.
+
+Revisão 5.2 (continua valendo):
+  - Calha de descarga em MDF: paredes PD e rampa RD já cortadas + travas TA e TB (chapa 08).
+  - TA prende nos 2 parafusos de baixo do motor da correia: trocar esses 2 de M3 x 10 por M3 x 12.
+  - TB fica entre a gola do pino-eixo motriz e a lateral B (pino-eixo com haste 9,2 e pino 13; rolete
+    motriz com 90,5 mm).
+
+IMPRESSÃO NA ENDER 3 (pasta gcode)
+  ender3_ABS_placa1_pino_tampa_cubo.gcode  pino-eixo + tampa + cubo da palheta, 100% de preenchimento, ~1h25
+  ender3_ABS_placa2_roletes.gcode          rolete motriz + rolete livre M8, 40% gyroid, borda de 8 mm, ~8h45
+  Ajustes: bico 226 °C, mesa 105/100 °C, ventoinha desligada (máx. 15%), camada 0,2, 4 paredes,
+  retração 5 mm a 40 mm/s, borda (brim) 5 mm. ABS na Ender 3 aberta: feche a impressora com uma caixa
+  ou papelão, sem vento. Deixe a mesa esfriar antes de tirar as peças.
+  Imprima a placa 1 primeiro e confira os encaixes antes dos roletes.
+
+CORTE A LASER
+  esteira_3mm_chapa_08_fixacoes_rev5_4.svg  TA, TB, BR com furo redondo, 2x WP, PA, 16x EA
+  esteira_3mm_avulsa_webcam_arduino.svg     só o suporte da webcam com a plataforma do Arduino
+
+(abaixo: notas da revisão 5.1, ainda válidas para os roletes e a barra M8)
+
+ARQUIVOS
+  ABS_01_rolete_motriz.stl      1x  em pé, lado do motor (com as 2 fendas de porca) na mesa
+  ABS_02_rolete_livre_M8.stl    1x  em pé (79,5 mm, bucha de 8,5 para a barra M8)
+  ABS_03_pino_eixo_motriz.stl   1x  em pé, ponta com o sextavado na mesa
+  ABS_04_tampa.stl              1x  deitada
+  ABS_05_cubo_palheta.stl       1x  face sem canal na mesa
+  ABS_06_calha_descarga.stl     1x  já deitada sobre a face de baixo da rampa
+  ABS_07_suporte_arduino.stl    1x  placa na mesa, aba para cima
+  ABS_08_espacador_3mm.stl      4x
+  esteira_pecas_ABS_montagem.step     peças ABS, barra e porcas M8 na posição da esteira
+  esteira_3mm_avulsa_BR_braco_da_palheta.svg   braço da palheta com furo redondo (MDF 3 mm)
+  esteira_pecas_ABS_conferencia.pdf   imagens, medidas e checklist de cada peça
+
+Os STL já estão na posição de impressão. Nenhuma peça precisa de suporte.
+
+IMPRESSÃO (ABS)
+  Camada 0,2 mm, 4 perímetros, 40% de preenchimento. Pino-eixo: 100% de preenchimento.
+  Impressora fechada (ABS empena com vento).
+
+FOLGAS E AJUSTE
+  - Furo do eixo do motor: 5,15 mm. Se o eixo não entrar, passe broca de 5 mm.
+  - Bucha do rolete motriz: 10,5 mm, para o pino de 10 mm.
+  - Bucha do rolete livre: 8,5 mm, para a barra M8. Se agarrar na rosca, broca de 8,5.
+  - O rolete tem que girar solto com um peteleco. Lubrifique com vaselina, graxa de silicone
+    ou grafite (na barra roscada, grafite ou graxa ajudam a rosca a não comer a bucha).
+  - Porcas M3 nos sextavados: se ficarem soltas, uma gota de cola instantânea.
+
+FERRAGENS
+  Rolete livre: barra roscada M8 x 120,5 + 4 porcas M8 (2 por dentro, 2 por fora)
+  Rolete motriz: 2x M3 x 10 + 2 porcas (apertam radialmente no eixo redondo do motor)
+  Cubo da palheta: 2x M3 x 10 + 2 porcas
+  Pino-eixo do rolete motriz: 1x M3 x 30 + porca (tampa > lateral B > gola > porca na ponta)
+  Tensores do rolete livre: 2x M3 x 30 + 2 porcas (já eram do projeto)
+  Suporte do Arduino: 2x M3 x 20 (no lugar dos 2 parafusos da travessa de x = 450, lado A)
+                      4x M3 x 12 + 4 porcas (prendem o UNO)
+
+EMPILHAMENTO DA BARRA M8 (de fora para dentro, em cada lado)
+  porca de fora 6,5 | corrediça ES 6 | arruela AR 3 | porca de dentro 6,5 | 0,75 de folga | rolete
+  A barra tem 120,5 e fica centrada: passa 4,25 mm para fora de cada corrediça. A porca de fora
+  pega só esses 4,25 mm (uns 3 fios). Sem arruela por fora fica melhor; com arruela de 1,6 sobram
+  2,65 mm de rosca, ainda serve porque essa porca não segura a tensão da correia, só posiciona.
+
+MONTAGEM
+1. Rolete motriz (passo 4 do guia)
+   Encaixe 2 porcas nas fendas da face do rolete (lado do motor). Enfie o rolete no eixo do motor,
+   por dentro da esteira, até ficar a 1 mm da lateral A. Aperte os 2 M3 x 10 nos furos radiais.
+
+2. Pino-eixo do rolete motriz (passo 7, ao fechar a lateral B)
+   Porca no sextavado da ponta do pino. Antes de encaixar a lateral B, passe a haste curta pelo
+   furo de 8,2 da lateral, de dentro para fora. Ao fechar a lateral, o pino entra na bucha do
+   rolete. Por fora: tampa e M3 x 30 até a porca.
+
+3. Rolete livre na barra M8 (passos 5 e 7)
+   a. Corrediças ES nas janelas das laterais.
+   b. Passe a barra por fora da corrediça A, depois: arruela AR de dentro, porca de dentro,
+      rolete, porca de dentro, arruela AR de dentro, corrediça B.
+   c. Centre a barra (4,25 mm para fora de cada lado) e ponha as porcas de fora.
+   d. Encoste as porcas de dentro nas arruelas AR e aperte as de fora contra a corrediça,
+      sem esmagar o MDF. O rolete fica com uns 0,75 mm de folga para cada lado.
+   e. Estique a correia pelos tensores M3 x 30.
+
+4. Palheta (passo 10)
+   O braço BR original tem furo em D e o eixo redondo não passa. Corte o BR avulso (furo
+   redondo) ou lime a parte reta do furo. Ponha 2 porcas nas fendas do cubo (face de baixo).
+   Enfie o BR no eixo e depois o cubo, por baixo: o braço assenta no canal de cima e a palheta
+   passa no rasgo lateral. Palheta uns 2 mm acima da correia, aperte os 2 M3 x 10.
+
+5. Calha de descarga (passo 11)
+   Encaixe de cima para baixo: as garras em U abraçam as pontas das laterais e a ponta de baixo
+   da rampa apoia na bancada. Não precisa furar nem colar.
+
+6. Suporte do Arduino (passo 13)
+   No lado A, tire os 2 parafusos da travessa de x = 450. Encoste a aba do suporte na lateral e
+   recoloque com M3 x 20. Base BE em cima da placa, espaçadores, UNO, 4x M3 x 12 com as porcas
+   nos sextavados de baixo.
+
+CONFERIDO NO MODELO 3D
+  Peças ABS, barra e porcas montadas na estrutura de MDF de 3 mm sem interferência. Folgas:
+  rolete livre 0,75 mm das porcas de dentro; calha 2,3 mm da correia e 0,85 mm do motor; cubo
+  4 mm do tampo do pórtico; suporte 4 mm do pórtico da câmera. Nada foi impresso ainda.
