@@ -6,12 +6,12 @@
       this.state = 'PARADO'; this.speed = CONFIG.speed; this.actualSpeed = 0;
       this.distance = 0; this.serviceAt = 0; this.services = 0;
       this.pieces = []; this.nextId = 0; this.straight = 0; this.diverted = 0; this.timeouts = 0;
-      this.pallets = {azul:[],vermelha:[]}; this.palletCounts = {azul:0,vermelha:0}; this.palletRevision = 0;
+      this.pallets = {azul:[],vermelha:[],verde:[]}; this.palletCounts = {azul:0,vermelha:0,verde:0}; this.palletRevision = 0;
       this.mode = 'sensores'; this.cameraAuto = true; this.divertColor = 'vermelha';
       this.mpu = false; this.vibration = 1; this.prediction = false;
       this.vibWindow = 0; this.vibHigh = 0; this.vibCritical = 0;
       this.emergencyLatched = false; this.fault = 0; this.blocked = false; this.blockedDistance = 0;
-      this.gate = false; this.manualGate = null; this.demo = false; this.feedDistance = 0;
+      this.gate = false; this.manualGate = null; this.demo = true; this.feedDistance = 1e9; this.feedIndex = 0;
       this.events = []; this.revision = 0; this.lastFunction = 'setup'; this.elapsed = 0;
       this.log('Esteira didática · simulação educacional. Envie ? para ver os comandos.', 'setup');
     }
@@ -69,13 +69,13 @@
     }
     clearPieces() { this.pieces = []; this.blocked = false; this.blockedDistance = 0; this.gate = false; this.manualGate = null; }
     collect(p) {
-      const color = p.color === 'vermelha' ? 'vermelha' : 'azul';
+      const color = this.pallets[p.color] ? p.color : 'azul';
       this.pallets[color].push({id:p.id,high:p.high,color,divert:p.divert});
       if (this.pallets[color].length > 24) this.pallets[color].shift();
       this.palletCounts[color]++; this.palletRevision++;
     }
     emptyPallets() {
-      this.pallets = {azul:[],vermelha:[]}; this.palletCounts = {azul:0,vermelha:0}; this.palletRevision++;
+      this.pallets = {azul:[],vermelha:[],verde:[]}; this.palletCounts = {azul:0,vermelha:0,verde:0}; this.palletRevision++;
     }
     setSpeed(v) {
       if (!Number.isInteger(v) || v < CONFIG.min || v > CONFIG.max) { this.log('Velocidade fora da faixa: use 10 a 150 mm/s.'); return false; }
@@ -84,6 +84,10 @@
     setMode(mode) {
       this.mode = mode === 'camera' ? 'camera' : 'sensores';
       this.log(this.mode === 'camera' ? '#X 1 · Classificação pela câmera. Sem resposta a tempo, a peça segue reto.' : '#X 0 · Classificação pelo sensor de cima.', 'definirModoVisao');
+    }
+    feedNext() {
+      const seq = [[false,'azul'],[true,'vermelha'],[false,'verde'],[true,'azul'],[false,'vermelha'],[true,'verde']];
+      const [h, c] = seq[this.feedIndex++ % seq.length]; return this.addPiece(h, c);
     }
     addPiece(high, color) {
       if (this.pieces.length >= 40) { this.log('Limite visual de 40 peças. Aguarde a saída ou retire as peças.'); return null; }
@@ -114,7 +118,7 @@
       if (!wasDue && this.preventive) this.log('Aviso (preventiva): 50 m rodados. Limpar roletes, conferir tensão da correia e parafusos. Depois envie m.', 'cadaSegundo');
       if (this.state === 'RODANDO' && this.demo) {
         this.feedDistance += dx;
-        if (this.feedDistance >= this.gap) { this.feedDistance = 0; this.addPiece((this.nextId % 2) === 0); }
+        if (this.feedDistance >= this.gap) { this.feedDistance = 0; this.feedNext(); }
       }
       if (this.blocked && this.state === 'RODANDO') {
         this.blockedDistance += dx;

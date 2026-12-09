@@ -23,9 +23,11 @@
   $('piece-high').addEventListener('click',()=>{sim.addPiece(true,'vermelha');beep(850,.03);});
   $('piece-low-red').addEventListener('click',()=>sim.addPiece(false,'vermelha'));
   $('piece-high-blue').addEventListener('click',()=>sim.addPiece(true,'azul'));
+  $('piece-low-green').addEventListener('click',()=>{sim.addPiece(false,'verde');beep(720,.03);});
+  $('piece-high-green').addEventListener('click',()=>sim.addPiece(true,'verde'));
   $('demo').addEventListener('change',e=>{sim.demo=e.target.checked;if(sim.demo){sim.feedDistance=sim.gap;toast('Alimentação automática ativada. Inicie a esteira.');}});
   $('clear-pieces').addEventListener('click',()=>{sim.clearPieces();sim.log('Peças e bloqueio do sensor retirados.');toast('Peças retiradas.');});
-  $('empty-pallets').addEventListener('click',()=>{sim.emptyPallets();sim.log('Paletes esvaziados. Contadores de saídas e peças na esteira preservados.');toast('Os dois paletes foram esvaziados.');});
+  $('empty-pallets').addEventListener('click',()=>{sim.emptyPallets();sim.log('Paletes esvaziados. Contadores de saídas e peças na esteira preservados.');toast('Os três paletes foram esvaziados.');});
   document.querySelectorAll('[data-fault]').forEach(b=>b.addEventListener('click',()=>{sim.inject(Number(b.dataset.fault));$('vibration').value=sim.vibration;$('vibration-value').value=fmt(sim.vibration)+'×';}));
   $('mpu').addEventListener('change',e=>{sim.mpu=e.target.checked;$('vibration').disabled=!sim.mpu;$('fault3').disabled=!sim.mpu;if(!sim.mpu){sim.prediction=false;sim.vibration=1;$('vibration').value=1;$('vibration-value').value='1,0×';}sim.log(sim.mpu?'MPU6050 virtual habilitado. Referência normalizada: 1,0×.':'MPU6050 virtual desligado.');});
   $('vibration').addEventListener('input',e=>{sim.vibration=Number(e.target.value);$('vibration-value').value=fmt(sim.vibration)+'×';});
@@ -62,7 +64,7 @@
     htmlValue('emergency-text',sim.emergencyLatched?'LIBERAR EMERGÊNCIA<small>Depois aperte PARAR para rearmar</small>':'EMERGÊNCIA<small>A0 · botão com trava</small>');
     if($('start').disabled!==(sim.state!=='PARADO'))$('start').disabled=sim.state!=='PARADO';
     const msg=$('sim-message');msg.classList.toggle('danger',sim.state==='FALHA'||sim.state==='EMERGENCIA');
-    const message=sim.state==='EMERGENCIA'?(sim.emergencyLatched?'Emergência acionada. Clique em LIBERAR EMERGÊNCIA e depois em PARAR.':'Botão liberado. Aperte PARAR para rearmar; depois INICIAR.'):sim.state==='FALHA'?({1:'F1: retire o bloqueio e as peças, depois aperte PARAR para reconhecer.',2:'F2: fila de rastreamento cheia. Retire as peças e aperte PARAR.',3:'F3: normalize a vibração, retire as peças e aperte PARAR.'}[sim.fault]):sim.preventive?'Preventiva pendente: inspecione a esteira e registre a manutenção.':sim.prediction?'Preditiva: vibração elevada. A máquina continua rodando; programe uma inspeção.':sim.state==='RODANDO'?'Esteira em movimento. Adicione peças e acompanhe os sensores e a palheta.':'Pronta para começar. Aperte INICIAR e adicione uma peça.';if(msg.textContent!==message)msg.textContent=message;
+    const message=sim.state==='EMERGENCIA'?(sim.emergencyLatched?'Emergência acionada. Clique em LIBERAR EMERGÊNCIA e depois em PARAR.':'Botão liberado. Aperte PARAR para rearmar; depois INICIAR.'):sim.state==='FALHA'?({1:'F1: retire o bloqueio e as peças, depois aperte PARAR para reconhecer.',2:'F2: fila de rastreamento cheia. Retire as peças e aperte PARAR.',3:'F3: normalize a vibração, retire as peças e aperte PARAR.'}[sim.fault]):sim.preventive?'Preventiva pendente: inspecione a esteira e registre a manutenção.':sim.prediction?'Preditiva: vibração elevada. A máquina continua rodando; programe uma inspeção.':sim.state==='RODANDO'?'Esteira em movimento. Adicione peças e acompanhe os sensores e a palheta.':'Pronta para começar. Aperte INICIAR: as peças entram sozinhas, ou escolha uma cor.';if(msg.textContent!==message)msg.textContent=message;
     if(lastRevision!==sim.revision){
       const output=$('serial-output');const nearEnd=output.scrollHeight-output.scrollTop-output.clientHeight<70;
       output.textContent=sim.events.map(e=>'['+String(Math.floor(e.time/60)).padStart(2,'0')+':'+String(Math.floor(e.time%60)).padStart(2,'0')+'] '+e.text).join('\n');
@@ -70,14 +72,14 @@
       snippet(sim.lastFunction);lastRevision=sim.revision;
     }
     if(lastPalletRevision!==sim.palletRevision){
-      renderPallet('blue','azul');renderPallet('red','vermelha');lastPalletRevision=sim.palletRevision;
+      renderPallet('blue','azul');renderPallet('red','vermelha');renderPallet('green','verde');lastPalletRevision=sim.palletRevision;
     }
   }
   function renderPallet(id,color){
-    const target=$('pallet-'+id),context=target.getContext('2d'),pieces=sim.pallets[color],count=sim.palletCounts[color],isRed=color==='vermelha';
+    const target=$('pallet-'+id),context=target.getContext('2d'),pieces=sim.pallets[color],count=sim.palletCounts[color],isRed=color==='vermelha',isGreen=color==='verde',plural=isRed?'vermelhos':isGreen?'verdes':'azuis';
     textValue('pallet-'+id+'-count',count);
-    textValue('pallet-'+id+'-note',count===0?'Aguardando os blocos '+(isRed?'vermelhos.':'azuis.'):count>24?'Últimos 24 blocos visíveis. Total coletado: '+count+'.':count===1?'1 bloco coletado.':count+' blocos coletados.');
-    target.setAttribute('aria-label','Palete de madeira com '+count+' blocos '+(isRed?'vermelhos':'azuis')+'.');
+    textValue('pallet-'+id+'-note',count===0?'Aguardando os blocos '+plural+'.':count>24?'Últimos 24 blocos visíveis. Total coletado: '+count+'.':count===1?'1 bloco coletado.':count+' blocos coletados.');
+    target.setAttribute('aria-label','Palete de madeira com '+count+' blocos '+plural+'.');
     context.setTransform(1,0,0,1,0,0);context.clearRect(0,0,500,270);
     function face(points,fill,stroke){context.beginPath();context.moveTo(...points[0]);for(const p of points.slice(1))context.lineTo(...p);context.closePath();context.fillStyle=fill;context.fill();if(stroke){context.strokeStyle=stroke;context.lineWidth=1;context.stroke();}}
     const iso=(u,v,z=0)=>[250+u*51-v*39,161+u*15+v*17-z];
@@ -101,14 +103,14 @@
       let height=0;
       for(const p of cells[cell.i]){
         const h=p.high?39:24,[x,y]=iso(cell.c-1.5,cell.r-1,height),w=21,d=12;
-        const left=isRed?'#c96c55':'#6098b1',right=isRed?'#aa503d':'#467a96',top=isRed?'#edab8c':'#a4d5e4';
-        face([[x-w,y-h],[x,y+d-h],[x,y+d],[x-w,y]],left,isRed?'#a65542':'#4e829a');
-        face([[x,y+d-h],[x+w,y-h],[x+w,y],[x,y+d]],right,isRed?'#96432f':'#396b86');
-        face([[x-w,y-h],[x,y-d-h],[x+w,y-h],[x,y+d-h]],top,isRed?'#c47a5f':'#7caabd');
+        const P=isRed?['#c96c55','#aa503d','#edab8c','#a65542','#96432f','#c47a5f']:isGreen?['#5fa86a','#43874f','#a6dcac','#4c8f57','#367343','#7dbb86']:['#6098b1','#467a96','#a4d5e4','#4e829a','#396b86','#7caabd'];
+        face([[x-w,y-h],[x,y+d-h],[x,y+d],[x-w,y]],P[0],P[3]);
+        face([[x,y+d-h],[x+w,y-h],[x+w,y],[x,y+d]],P[1],P[4]);
+        face([[x-w,y-h],[x,y-d-h],[x+w,y-h],[x,y+d-h]],P[2],P[5]);
         height+=h;
       }
     }
-    if(!count){context.fillStyle=isRed?'#c29483':'#89a8b4';context.font='14px "Segoe UI",Arial';context.textAlign='center';context.fillText('PALETE VAZIO',250,98);}
+    if(!count){context.fillStyle=isRed?'#c29483':isGreen?'#86ad8b':'#89a8b4';context.font='14px "Segoe UI",Arial';context.textAlign='center';context.fillText('PALETE VAZIO',250,98);}
   }
   // Functional schematic. Distances are logical, and this drawing is explicitly not a fabrication plan.
   const canvas=$('esteira'),ctx=canvas.getContext('2d');
@@ -164,10 +166,10 @@
     if(sim.state==='EMERGENCIA'||sim.state==='FALHA'){rounded(690,18,270,41,5,sim.state==='EMERGENCIA'?'#fae1d8':'#f5e8cf');label(sim.state==='EMERGENCIA'?'EMERGÊNCIA ACIONADA':'FALHA F'+sim.fault+' · CORREIA PARADA',825,45,'#b2694a',small,'center');}
   }
   function drawPiece(p,x,y,side){
-    const red=p.color==='vermelha',fill=red?'#cf846d':'#6f9da8',light=red?'#e8b196':'#a1c7cf',edge=red?'#ad6753':'#4f7f8c';
+    const red=p.color==='vermelha',green=p.color==='verde',fill=red?'#cf846d':green?'#6fae78':'#6f9da8',light=red?'#e8b196':green?'#a9dcaf':'#a1c7cf',edge=red?'#ad6753':green?'#4c8a56':'#4f7f8c';
     const width=44,height=side?(p.high?66:27):(p.high?34:25),top=side?y-height:y-height/2;
     rounded(x-width/2,top,width,height,3,fill,edge);ctx.beginPath();ctx.moveTo(x-width/2,top);ctx.lineTo(x-width/2+7,top-6);ctx.lineTo(x+width/2+7,top-6);ctx.lineTo(x+width/2,top);ctx.closePath();ctx.fillStyle=light;ctx.fill();
-    if(p.id)label(String(p.id),x,top+height/2+5,red?'#fff1e2':'#e6f5ed',14,'center');
+    if(p.id)label(String(p.id),x,top+height/2+5,red?'#fff1e2':green?'#f0fbef':'#e6f5ed',14,'center');
   }
   function frame(t){const dt=lastTime?Math.min(.1,(t-lastTime)/1000):0;lastTime=t;if(!document.hidden)sim.tick(dt);draw();if(t-lastPanel>=100||lastRevision!==sim.revision){updatePanel();lastPanel=t;}requestAnimationFrame(frame);}
   document.addEventListener('visibilitychange',()=>{lastTime=0;});

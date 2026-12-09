@@ -13,13 +13,14 @@
   <script defer src="simulador.js"></script>
   <script defer src="visualizador.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="enquete.js"></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="header">
   <a class="brand" href="#inicio" aria-label="Automação em Movimento, início"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 31 16 9h7L12 31zm13 0L29 9h7L25 31z" fill="currentColor"/></svg><span>automação<span class="brand-small">em movimento</span></span></a>
   <button id="menu" class="menu-toggle" aria-expanded="false" aria-controls="navegacao">Menu <span>☰</span></button>
-  <nav id="navegacao" aria-label="Principal"><a href="#simulador">Simulador</a><a href="#codigo">Código</a><a href="#video">Vídeo</a><a href="#arquivos">Arquivos</a><a href="#montagem">Montagem</a><a href="#materiais">Aprender</a></nav>
+  <nav id="navegacao" aria-label="Principal"><a href="#simulador">Simulador</a><a href="#codigo">Código</a><a href="#video">Vídeo</a><a href="#arquivos">Arquivos</a><a href="#montagem">Montagem</a><a href="#materiais">Aprender</a><a href="#enquete">Enquete</a></nav>
   <a class="header-link" href="https://github.com/brunolima2103/automacao-em-movimento" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
 </header>
 <main id="conteudo">
@@ -33,23 +34,23 @@
 
 <section class="section wrap" id="simulador">
   <div class="section-heading"><div><p class="eyebrow">01 / LABORATÓRIO VIRTUAL</p><h2>Experimente antes de montar.</h2></div><p>Inicie a esteira, coloque uma peça e acompanhe a decisão dos sensores. Tudo acontece aqui no navegador.</p></div>
-  <div class="sim-intro"><span><b>1</b> Inicie a esteira</span><span><b>2</b> Adicione peças</span><span><b>3</b> Explore as falhas</span><span class="simulation-label">Simulação educacional</span></div>
+  <div class="sim-intro"><span><b>1</b> Inicie a esteira</span><span><b>2</b> Escolha a cor das peças</span><span><b>3</b> Explore as falhas</span><span class="simulation-label">Simulação educacional</span></div>
   <div class="sim-grid">
     <div class="sim-main panel">
       <div class="panel-bar"><div class="view-tabs" role="group" aria-label="Vista da esteira"><button class="selected" data-view="top" aria-pressed="true">Vista superior</button><button data-view="side" aria-pressed="false">Vista lateral</button></div><span id="machine-state" class="state-badge" role="status">● PARADO</span></div>
       <div class="canvas-wrap"><canvas id="esteira" width="1000" height="390" role="img" aria-label="Esteira simulada com sensores, câmera, palheta e peças em movimento"></canvas><span class="canvas-caption">ESQUEMA FUNCIONAL · SEM ESCALA</span></div>
+      <div class="pallet-section"><div class="pallet-heading"><div><h3>Paletes de saída</h3><p>Ao sair da esteira, cada bloco vai para o palete da sua cor.</p></div><button id="empty-pallets" class="small-button">Esvaziar paletes ↺</button></div><div class="pallet-grid"><figure class="pallet-card pallet-blue"><figcaption><span><i></i> Palete azul</span><strong><span id="pallet-blue-count">0</span> <small>blocos</small></strong></figcaption><canvas id="pallet-blue" width="500" height="270" role="img" aria-label="Palete de madeira para os blocos azuis, vazio"></canvas><p id="pallet-blue-note">Aguardando os blocos azuis.</p></figure><figure class="pallet-card pallet-red"><figcaption><span><i></i> Palete vermelho</span><strong><span id="pallet-red-count">0</span> <small>blocos</small></strong></figcaption><canvas id="pallet-red" width="500" height="270" role="img" aria-label="Palete de madeira para os blocos vermelhos, vazio"></canvas><p id="pallet-red-note">Aguardando os blocos vermelhos.</p></figure><figure class="pallet-card pallet-green"><figcaption><span><i></i> Palete verde</span><strong><span id="pallet-green-count">0</span> <small>blocos</small></strong></figcaption><canvas id="pallet-green" width="500" height="270" role="img" aria-label="Palete de madeira para os blocos verdes, vazio"></canvas><p id="pallet-green-note">Aguardando os blocos verdes.</p></figure></div></div>
       <div class="sensor-strip"><span><i id="sensor-low" class="led"></i> Presença <code>D9</code></span><span><i id="sensor-high" class="led"></i> Altura <code>D10</code></span><span><i id="gate-led" class="led"></i> <span id="gate-label">Palheta fechada</span></span><span><i id="led-green" class="led green"></i><i id="led-yellow" class="led yellow"></i><i id="led-red" class="led red"></i> Sinalização</span></div>
       <div class="metrics"><div><strong id="metric-straight">0</strong><span>saída reta</span></div><div><strong id="metric-diverted">0</strong><span>desviadas</span></div><div><strong id="metric-queue">0<span>/8</span></strong><span>na fila de rastreio</span></div><div><strong id="metric-distance">0,00 <small>m</small></strong><span>odômetro virtual</span></div></div>
-      <div class="pallet-section"><div class="pallet-heading"><div><h3>Paletes de saída</h3><p>Os blocos aparecem aqui depois de passar pela esteira, agrupados por cor.</p></div><button id="empty-pallets" class="small-button">Esvaziar paletes ↺</button></div><div class="pallet-grid"><figure class="pallet-card pallet-blue"><figcaption><span><i></i> Palete azul</span><strong><span id="pallet-blue-count">0</span> <small>blocos</small></strong></figcaption><canvas id="pallet-blue" width="500" height="270" role="img" aria-label="Palete de madeira para os blocos azuis, vazio"></canvas><p id="pallet-blue-note">Aguardando os blocos azuis.</p></figure><figure class="pallet-card pallet-red"><figcaption><span><i></i> Palete vermelho</span><strong><span id="pallet-red-count">0</span> <small>blocos</small></strong></figcaption><canvas id="pallet-red" width="500" height="270" role="img" aria-label="Palete de madeira para os blocos vermelhos, vazio"></canvas><p id="pallet-red-note">Aguardando os blocos vermelhos.</p></figure></div></div>
-      <div class="sim-message" id="sim-message" role="status">Pronta para começar. Aperte INICIAR e adicione uma peça.</div>
+      <div class="sim-message" id="sim-message" role="status">Pronta para começar. Aperte INICIAR: as peças entram sozinhas, ou escolha uma cor.</div>
     </div>
     <aside class="sim-controls panel" aria-label="Controles do simulador">
       <div class="control-heading"><h3>Painel de comando</h3><label class="sound-toggle"><input type="checkbox" id="sound"> som</label></div>
+      <div class="control-block add-block"><span class="field-label">Adicionar uma peça</span><div class="piece-buttons three"><button id="piece-low"><span class="piece-icon low"></span> Azul</button><button id="piece-high"><span class="piece-icon high"></span> Vermelha alta</button><button id="piece-low-green"><span class="piece-icon low green"></span> Verde</button></div><div class="piece-buttons secondary-pieces three"><button id="piece-low-red">Vermelha baixa</button><button id="piece-high-blue">Azul alta</button><button id="piece-high-green">Verde alta</button></div><label class="check-line"><input type="checkbox" id="demo" checked> Alimentação automática (azul, vermelha e verde)</label></div>
       <div class="command-buttons"><button id="start" class="machine-button start"><span>▶</span> INICIAR<small>A2 · comando i</small></button><button id="stop" class="machine-button stop"><span>■</span> PARAR<small>A1 · comando p</small></button></div>
       <button id="emergency" class="emergency"><span class="mushroom"></span><span id="emergency-text">EMERGÊNCIA<small>A0 · botão com trava</small></span></button>
       <div class="control-block"><label class="label-row" for="speed">Velocidade <output id="speed-value">80 mm/s</output></label><input id="speed" type="range" min="10" max="150" value="80"><div class="range-labels"><span>10 mm/s</span><span>150 mm/s</span></div></div>
       <div class="control-block"><label for="classification">Como separar?</label><select id="classification"><option value="sensores">Sensores · peças altas para a rampa</option><option value="camera">Câmera · peças vermelhas para a rampa</option></select><label class="check-line" id="camera-option" hidden><input id="camera-auto" type="checkbox" checked> Câmera responde automaticamente</label><p id="mode-note" class="muted small">O sensor inferior detecta todas as peças. O superior identifica as altas.</p></div>
-      <div class="control-block"><span class="field-label">Adicionar uma peça</span><div class="piece-buttons"><button id="piece-low"><span class="piece-icon low"></span> Baixa azul</button><button id="piece-high"><span class="piece-icon high"></span> Alta vermelha</button></div><div class="piece-buttons secondary-pieces"><button id="piece-low-red">Baixa vermelha</button><button id="piece-high-blue">Alta azul</button></div><label class="check-line"><input type="checkbox" id="demo"> Alimentação automática alternada</label></div>
       <button class="text-button" id="clear-pieces">Retirar todas as peças <span>↺</span></button>
     </aside>
   </div>
@@ -58,8 +59,38 @@
     <div class="panel serial-panel"><div class="control-heading"><h3><span class="terminal-symbol">&gt;_</span> Monitor serial</h3><span class="tag">115200 BAUD · VIRTUAL</span></div><pre id="serial-output" tabindex="0" aria-label="Saída do monitor serial virtual"></pre><form id="serial-form"><label class="sr-only" for="serial-input">Comando serial</label><span>&gt;</span><input id="serial-input" placeholder="Digite ? para ver os comandos" autocomplete="off" spellcheck="false" maxlength="30"><button type="submit" aria-label="Enviar comando serial">↵</button></form><div class="quick-commands"><button data-command="?">?</button><button data-command="r">r · relatório</button><button data-command="a">a · abrir palheta</button><button data-command="f">f · fechar</button><button data-command="z">z · zerar peças</button></div></div>
   </div>
   <details class="live-code panel"><summary><span><i class="tiny-dot"></i> Por dentro do Arduino</span><span id="live-function">setup()</span></summary><p>Trecho original associado ao último evento. O navegador reproduz a lógica em JavaScript; o firmware completo está na seção seguinte.</p><pre><code id="live-code"></code></pre><a href="#codigo">Explorar todo o código <span>↗</span></a></details>
+  <a class="survey-invite" href="#enquete"><span class="tiny-dot"></span><span><strong>Testou o simulador?</strong> Responda a enquete de 1 minuto e ajude a melhorar o projeto.</span><b>Responder →</b></a>
   <p class="lab-note">Este laboratório ilustra a lógica do projeto. Os movimentos e os resultados são virtuais. A validação física exige montagem, calibração e testes na bancada.</p>
 </section>
+
+<section class="survey-section section" id="enquete"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">SUA OPINIÃO</p><h2>Usou o simulador?<br>Conte para a gente.</h2></div><p>A enquete leva cerca de 1 minuto e é anônima: não pedimos nome, e-mail nem telefone. As respostas ajudam a melhorar o simulador e o material do projeto de extensão.</p></div>
+<form id="survey-form" class="survey panel" novalidate>
+<fieldset><legend><b>1</b> Quem é você?</legend><div class="survey-options">
+<label><input type="radio" name="perfil" value="Estudante do ensino médio" required> Estudante do ensino médio</label>
+<label><input type="radio" name="perfil" value="Estudante de curso técnico ou superior"> Estudante de curso técnico ou superior</label>
+<label><input type="radio" name="perfil" value="Professor(a)"> Professor(a)</label>
+<label><input type="radio" name="perfil" value="Profissional da indústria"> Profissional da indústria</label>
+<label><input type="radio" name="perfil" value="Outro"> Outro</label></div></fieldset>
+<fieldset class="scale" data-low="Muito difícil" data-high="Muito fácil"><legend><b>2</b> O simulador foi fácil de usar?</legend><div class="scale-row" data-name="facilidade"></div></fieldset>
+<fieldset class="scale" data-low="Discordo totalmente" data-high="Concordo totalmente"><legend><b>3</b> Depois de usar, entendo como os sensores e o controlador separam as peças.</legend><div class="scale-row" data-name="entendimento_sensores"></div></fieldset>
+<fieldset class="scale" data-low="Discordo totalmente" data-high="Concordo totalmente"><legend><b>4</b> Consigo diferenciar manutenção corretiva, preventiva e preditiva.</legend><div class="scale-row" data-name="entendimento_manutencao"></div></fieldset>
+<fieldset><legend><b>5</b> O que você usou no site? <small>(marque quantos quiser)</small></legend><div class="survey-options">
+<label><input type="checkbox" name="recursos" value="Simulador"> Simulador</label>
+<label><input type="checkbox" name="recursos" value="Código do Arduino"> Código do Arduino</label>
+<label><input type="checkbox" name="recursos" value="Vídeo 3D"> Vídeo 3D</label>
+<label><input type="checkbox" name="recursos" value="Arquivos de corte e impressão 3D"> Arquivos de corte e impressão 3D</label>
+<label><input type="checkbox" name="recursos" value="Passo a passo de montagem"> Passo a passo de montagem</label>
+<label><input type="checkbox" name="recursos" value="Cartilha, palestra ou exercícios"> Cartilha, palestra ou exercícios</label></div></fieldset>
+<fieldset><legend><b>6</b> O projeto aumentou seu interesse por automação, engenharia ou cursos técnicos?</legend><div class="survey-options inline">
+<label><input type="radio" name="interesse" value="Sim" required> Sim</label>
+<label><input type="radio" name="interesse" value="Um pouco"> Um pouco</label>
+<label><input type="radio" name="interesse" value="Não"> Não</label></div></fieldset>
+<fieldset class="scale" data-low="Não recomendaria" data-high="Recomendaria muito"><legend><b>7</b> Você recomendaria o site a um colega ou professor?</legend><div class="scale-row" data-name="recomendacao"></div></fieldset>
+<fieldset><legend><b>8</b> O que podemos melhorar? <small>(opcional)</small></legend><textarea name="sugestao" rows="3" maxlength="1000" placeholder="Uma dúvida, uma sugestão ou algo que não funcionou"></textarea></fieldset>
+<fieldset><legend><b>9</b> Cidade e escola ou instituição <small>(opcional)</small></legend><input type="text" name="cidade_instituicao" maxlength="120" placeholder="Ex.: Manaus · Escola Estadual ..."></fieldset>
+<input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="survey-submit"><p class="small muted" id="survey-status" role="status">Campos 1, 2, 3, 4, 6 e 7 são obrigatórios.</p><button class="button primary" type="submit">Enviar respostas <span>→</span></button></div>
+</form></div></section>
 
 <section class="code-section section" id="codigo"><div class="wrap">
   <div class="section-heading"><div><p class="eyebrow">02 / PROGRAMAÇÃO</p><h2>O raciocínio por trás<br>de cada movimento.</h2></div><p>Leia o firmware original do Arduino e o programa Python de visão. As decisões acompanham a posição da correia, em vez de depender só do tempo.</p></div>
