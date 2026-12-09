@@ -86,7 +86,7 @@
       this.log(this.mode === 'camera' ? '#X 1 · Classificação pela câmera. Sem resposta a tempo, a peça segue reto.' : '#X 0 · Classificação pelo sensor de cima.', 'definirModoVisao');
     }
     feedNext() {
-      const seq = [[false,'azul'],[true,'vermelha'],[false,'verde'],[true,'azul'],[false,'vermelha'],[true,'verde']];
+      const seq = [[false,'azul'],[true,'vermelha'],[false,'vermelha'],[true,'azul']];
       const [h, c] = seq[this.feedIndex++ % seq.length]; return this.addPiece(h, c);
     }
     addPiece(high, color) {

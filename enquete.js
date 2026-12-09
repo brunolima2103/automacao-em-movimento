@@ -102,7 +102,7 @@ const ENQUETE_CAMPOS = {
   document.addEventListener('enquete-enviada', () => { gravar(KEY_OK); esconder(); });
   const start = document.getElementById('start');
   if (start) start.addEventListener('click', () => { if (!iniciouEm) iniciouEm = Date.now(); });
-  const total = () => ['blue', 'red', 'green'].reduce((s, c) => s + (parseInt((document.getElementById('pallet-' + c + '-count') || {}).textContent, 10) || 0), 0);
+  const total = () => ['blue', 'red'].reduce((s, c) => s + (parseInt((document.getElementById('pallet-' + c + '-count') || {}).textContent, 10) || 0), 0);
   setInterval(() => {
     if (!podeMostrar()) return;
     if (total() >= 3 || (iniciouEm && Date.now() - iniciouEm > 40000)) mostrar();

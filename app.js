@@ -23,11 +23,9 @@
   $('piece-high').addEventListener('click',()=>{sim.addPiece(true,'vermelha');beep(850,.03);});
   $('piece-low-red').addEventListener('click',()=>sim.addPiece(false,'vermelha'));
   $('piece-high-blue').addEventListener('click',()=>sim.addPiece(true,'azul'));
-  $('piece-low-green').addEventListener('click',()=>{sim.addPiece(false,'verde');beep(720,.03);});
-  $('piece-high-green').addEventListener('click',()=>sim.addPiece(true,'verde'));
   $('demo').addEventListener('change',e=>{sim.demo=e.target.checked;if(sim.demo){sim.feedDistance=sim.gap;toast('Alimentação automática ativada. Inicie a esteira.');}});
   $('clear-pieces').addEventListener('click',()=>{sim.clearPieces();sim.log('Peças e bloqueio do sensor retirados.');toast('Peças retiradas.');});
-  $('empty-pallets').addEventListener('click',()=>{sim.emptyPallets();sim.log('Paletes esvaziados. Contadores de saídas e peças na esteira preservados.');toast('Os três paletes foram esvaziados.');});
+  $('empty-pallets').addEventListener('click',()=>{sim.emptyPallets();sim.log('Paletes esvaziados. Contadores de saídas e peças na esteira preservados.');toast('Os dois paletes foram esvaziados.');});
   document.querySelectorAll('[data-fault]').forEach(b=>b.addEventListener('click',()=>{sim.inject(Number(b.dataset.fault));$('vibration').value=sim.vibration;$('vibration-value').value=fmt(sim.vibration)+'×';}));
   $('mpu').addEventListener('change',e=>{sim.mpu=e.target.checked;$('vibration').disabled=!sim.mpu;$('fault3').disabled=!sim.mpu;if(!sim.mpu){sim.prediction=false;sim.vibration=1;$('vibration').value=1;$('vibration-value').value='1,0×';}sim.log(sim.mpu?'MPU6050 virtual habilitado. Referência normalizada: 1,0×.':'MPU6050 virtual desligado.');});
   $('vibration').addEventListener('input',e=>{sim.vibration=Number(e.target.value);$('vibration-value').value=fmt(sim.vibration)+'×';});
@@ -72,7 +70,7 @@
       snippet(sim.lastFunction);lastRevision=sim.revision;
     }
     if(lastPalletRevision!==sim.palletRevision){
-      renderPallet('blue','azul');renderPallet('red','vermelha');renderPallet('green','verde');lastPalletRevision=sim.palletRevision;
+      renderPallet('blue','azul');renderPallet('red','vermelha');lastPalletRevision=sim.palletRevision;
     }
   }
   function renderPallet(id,color){
