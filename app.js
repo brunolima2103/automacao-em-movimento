@@ -162,6 +162,7 @@
       label('ESTRUTURA MDF',450,324,'#8f9c80',small,'center');label('→',700,216,'#86a27e',28);
       if(sim.gate)label('PALHETA ABERTA',742,150,'#bd8b59',small,'center');
     }
+    drawBalloonLinks();
     const moving=sim.actualSpeed>.1;label((moving?fmt(sim.actualSpeed,0):'0')+' mm/s',945,35,'#729264',small,'right');
     if(sim.state==='EMERGENCIA'||sim.state==='FALHA'){rounded(690,18,270,41,5,sim.state==='EMERGENCIA'?'#fae1d8':'#f5e8cf');label(sim.state==='EMERGENCIA'?'EMERGÊNCIA ACIONADA':'FALHA F'+sim.fault+' · CORREIA PARADA',825,45,'#b2694a',small,'center');}
   }
@@ -171,6 +172,70 @@
     rounded(x-width/2,top,width,height,3,fill,edge);ctx.beginPath();ctx.moveTo(x-width/2,top);ctx.lineTo(x-width/2+7,top-6);ctx.lineTo(x+width/2+7,top-6);ctx.lineTo(x+width/2,top);ctx.closePath();ctx.fillStyle=light;ctx.fill();
     if(p.id)label(String(p.id),x,top+height/2+5,red?'#fff1e2':green?'#f0fbef':'#e6f5ed',14,'center');
   }
+
+  // ---- Balões explicativos: o que cada sensor e atuador está fazendo ----
+  const balloonBox=$('balloons'),wrap=canvas.parentElement;
+  let balloonsOn=true,balloonsOverlay=true;
+  const BALLOONS=[
+    {id:'motor',title:'Motor da correia · M1',top:{b:[110,58],a:[97,171]},side:{b:[115,95],a:[145,227]}},
+    {id:'ir',title:'Sensores IR · D9 e D10',top:{b:[360,335],a:[360,274]},side:{b:[250,330],a:[358,225]}},
+    {id:'cam',title:'Câmera · visão',top:{b:[300,40],a:[428,92]},side:{b:[720,55],a:[584,96]}},
+    {id:'gate',title:'Palheta · motor Y',top:{b:[735,95],a:[545,150]},side:{b:[735,160],a:[690,232]}}
+  ];
+  balloonBox.innerHTML=BALLOONS.map(b=>`<div class="balloon" data-b="${b.id}"><strong>${b.title}</strong><span></span></div>`).join('');
+  const nomeCor=c=>c==='vermelha'?'vermelha':c==='verde'?'verde':'azul';
+  function balloonTexts(){
+    const run=sim.state==='RODANDO',spd=Math.round(sim.actualSpeed);
+    const t={};
+    // Motor
+    if(sim.state==='EMERGENCIA')t.motor=['Desligado: a emergência cortou o movimento.',false];
+    else if(sim.state==='FALHA')t.motor=['Parado por segurança (falha F'+sim.fault+').',false];
+    else if(run)t.motor=['Girando a '+(spd||sim.speed)+' mm/s e puxando a correia.',true];
+    else t.motor=['Parado. Espera o comando INICIAR.',false];
+    // Sensores
+    if(sim.blocked)t.ir=['Bloqueado há tempo demais: peça travada (F1).',true];
+    else if(sim.sensorLow&&sim.sensorHigh)t.ir=[sim.mode==='camera'?'Os dois veem a peça: ela é alta. No modo câmera, quem decide é a câmera.':'Os dois veem a peça: ela é ALTA e vai para a rampa.',true];
+    else if(sim.sensorLow)t.ir=[sim.mode==='camera'?'Presença vê a peça: começo a rastrear. A câmera decide.':'Só o de baixo vê a peça: ela é BAIXA e segue reto.',true];
+    else t.ir=[run?'Esperando a próxima peça passar.':'Nenhuma peça na frente.',false];
+    // Câmera
+    if(sim.mode!=='camera')t.cam=['Desligada: o modo atual separa pelos sensores.',false];
+    else{
+      const seen=sim.pieces.filter(p=>p.detected&&p.x<330).sort((a,b)=>b.x-a.x);
+      const p=seen.find(q=>!q.decided)||seen.find(q=>q.decided);
+      if(p&&!p.decided)t.cam=['Analisando a cor da peça '+p.id+'...',true];
+      else if(p)t.cam=[p.timeout?'Não respondi a tempo: a peça '+p.id+' segue reto.':'Vi a peça '+p.id+' '+nomeCor(p.color)+': '+(p.divert?'mandei desviar.':'deixei seguir reto.'),true];
+      else t.cam=['Observando a correia.',false];
+    }
+    // Palheta
+    if(sim.manualGate!==null)t.gate=[sim.manualGate?'Aberta por comando manual (serial).':'Fechada por comando manual (serial).',true];
+    else if(sim.gate)t.gate=['Aberta: empurrando a peça para a rampa.',true];
+    else t.gate=[run?'Fechada: as peças passam para a saída reta.':'Fechada e parada.',false];
+    return t;
+  }
+  function placeBalloons(){
+    balloonsOverlay=wrap.clientWidth>=640;
+    wrap.classList.toggle('balloons-list',!balloonsOverlay);
+    for(const b of BALLOONS){const el=balloonBox.querySelector(`[data-b="${b.id}"]`),pos=b[view==='side'?'side':'top'];
+      el.style.left=balloonsOverlay?pos.b[0]/10+'%':'';el.style.top=balloonsOverlay?pos.b[1]/3.9+'%':'';}
+  }
+  function updateBalloons(){
+    balloonBox.hidden=!balloonsOn;
+    if(!balloonsOn)return;
+    placeBalloons();
+    const t=balloonTexts();
+    for(const b of BALLOONS){const el=balloonBox.querySelector(`[data-b="${b.id}"]`),[txt,active]=t[b.id];
+      const span=el.querySelector('span');if(span.textContent!==txt)span.textContent=txt;el.classList.toggle('active',active);}
+  }
+  function drawBalloonLinks(){
+    if(!balloonsOn||!balloonsOverlay)return;
+    ctx.save();ctx.setLineDash([4,4]);ctx.lineWidth=1.5;
+    for(const b of BALLOONS){const pos=b[view==='side'?'side':'top'],el=balloonBox.querySelector(`[data-b="${b.id}"]`),act=el.classList.contains('active');
+      ctx.strokeStyle=act?'#4f9a5e':'#a9b8a0';ctx.beginPath();ctx.moveTo(pos.b[0],pos.b[1]);ctx.lineTo(pos.a[0],pos.a[1]);ctx.stroke();
+      ctx.setLineDash([]);ctx.beginPath();ctx.arc(pos.a[0],pos.a[1],4,0,Math.PI*2);ctx.fillStyle=act?'#4f9a5e':'#a9b8a0';ctx.fill();ctx.setLineDash([4,4]);}
+    ctx.restore();
+  }
+  $('show-balloons').addEventListener('change',e=>{balloonsOn=e.target.checked;updateBalloons();});
+  setInterval(updateBalloons,150);addEventListener('resize',placeBalloons);
   function frame(t){const dt=lastTime?Math.min(.1,(t-lastTime)/1000):0;lastTime=t;if(!document.hidden)sim.tick(dt);draw();if(t-lastPanel>=100||lastRevision!==sim.revision){updatePanel();lastPanel=t;}requestAnimationFrame(frame);}
   document.addEventListener('visibilitychange',()=>{lastTime=0;});
   requestAnimationFrame(frame);
