@@ -1,11 +1,19 @@
 /* Enquete de avaliação do simulador.
-   As respostas são enviadas pelo serviço gratuito FormSubmit (formsubmit.co)
-   para o e-mail abaixo. Na primeira resposta, o FormSubmit manda um e-mail de
-   ativação: é preciso clicar em "Activate Form" uma única vez.
-   Depois da ativação, o FormSubmit informa um endereço alternativo (uma
-   sequência de letras e números); troque o e-mail abaixo por ele para não
-   deixar o e-mail visível no código do site. */
-const ENQUETE_DESTINO = 'eng.brunoalima@gmail.com';
+   As respostas vão para um Google Forms e ficam na planilha ligada a ele
+   (Google Sheets "Enquete do simulador - Automação em Movimento (Respostas)").
+   Cada campo do site corresponde a uma pergunta do formulário (entry.N). */
+const ENQUETE_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScpokrfw2yEIovBmB4tCEroRf5BaglaxoB_KQoZrMEpCwwgIw/formResponse';
+const ENQUETE_CAMPOS = {
+  perfil: 'entry.2050795858',
+  facilidade: 'entry.855487596',
+  entendimento_sensores: 'entry.417063239',
+  entendimento_manutencao: 'entry.2006657320',
+  recomendacao: 'entry.254514323',
+  recursos: 'entry.1724160834',
+  interesse: 'entry.1944296422',
+  sugestao: 'entry.1744338195',
+  cidade_instituicao: 'entry.1477729393'
+};
 
 (() => {
   const form = document.getElementById('survey-form');
@@ -45,38 +53,63 @@ const ENQUETE_DESTINO = 'eng.brunoalima@gmail.com';
       form.querySelector(`[name="${falta[0]}"]`).focus();
       return;
     }
-    const dados = {
-      _subject: 'Enquete do simulador · Automação em Movimento',
-      _template: 'table',
-      _captcha: 'false',
-      perfil: fd.get('perfil'),
-      facilidade: fd.get('facilidade'),
-      entendimento_sensores: fd.get('entendimento_sensores'),
-      entendimento_manutencao: fd.get('entendimento_manutencao'),
-      recursos: fd.getAll('recursos').join('; ') || '(nenhum marcado)',
-      interesse: fd.get('interesse'),
-      recomendacao: fd.get('recomendacao'),
-      sugestao: (fd.get('sugestao') || '').trim() || '-',
-      cidade_instituicao: (fd.get('cidade_instituicao') || '').trim() || '-',
-      enviado_em: new Date().toLocaleString('pt-BR', { timeZone: 'America/Manaus' })
-    };
+    const corpo = new URLSearchParams();
+    for (const [campo, entry] of Object.entries(ENQUETE_CAMPOS)) {
+      for (const v of fd.getAll(campo)) { const t = String(v).trim(); if (t) corpo.append(entry, t); }
+    }
     const btn = form.querySelector('button[type=submit]');
     btn.disabled = true;
     status.classList.remove('error');
     status.textContent = 'Enviando...';
     try {
-      const r = await fetch('https://formsubmit.co/ajax/' + ENQUETE_DESTINO, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(dados)
-      });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
+      if (location.protocol === 'file:') throw new Error('arquivo local');
+      // O Google Forms não devolve resposta legível para outro site (modo no-cors);
+      // se a requisição sair sem erro de rede, a resposta foi entregue.
+      await fetch(ENQUETE_FORM, { method: 'POST', mode: 'no-cors', body: corpo });
       try { localStorage.setItem(KEY, '1'); } catch (e) { /* ignora */ }
+      document.dispatchEvent(new Event('enquete-enviada'));
       agradecer();
     } catch (e) {
       btn.disabled = false;
       status.classList.add('error');
-      status.textContent = 'Não foi possível enviar agora. Verifique a conexão e tente de novo.';
+      status.textContent = location.protocol === 'file:' ? 'A enquete só envia pelo site publicado (brunolima2103.github.io), não pelo arquivo aberto no computador.' : 'Não foi possível enviar agora (' + e.message + '). Tente de novo.';
     }
   });
+})();
+
+/* Card lateral convidando para a enquete.
+   Aparece depois que a pessoa usa o simulador (3 blocos nos paletes ou 40 s após INICIAR)
+   ou quando ela rola a página para além do simulador. Some se for fechado ou respondido. */
+(() => {
+  const card = document.getElementById('survey-card');
+  if (!card) return;
+  const KEY_OK = 'enquete-enviada', KEY_FECHADO = 'enquete-card-fechado';
+  const lido = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const gravar = k => { try { localStorage.setItem(k, '1'); } catch (e) { /* ignora */ } };
+  let mostrado = false, iniciouEm = 0;
+  const podeMostrar = () => !mostrado && !lido(KEY_OK) && !sessionStorageFechado();
+  function sessionStorageFechado() { try { return sessionStorage.getItem(KEY_FECHADO); } catch (e) { return mostrado; } }
+  function mostrar() {
+    if (!podeMostrar()) return;
+    const enquete = document.getElementById('enquete');
+    if (enquete) { const r = enquete.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) return; }
+    mostrado = true; card.hidden = false; requestAnimationFrame(() => card.classList.add('visible'));
+  }
+  function esconder() { card.classList.remove('visible'); setTimeout(() => { card.hidden = true; }, 250); }
+  function fechar() { esconder(); try { sessionStorage.setItem(KEY_FECHADO, '1'); } catch (e) { /* ignora */ } }
+  card.querySelector('.survey-card-close').addEventListener('click', fechar);
+  card.querySelector('.survey-card-go').addEventListener('click', () => { esconder(); try { sessionStorage.setItem(KEY_FECHADO, '1'); } catch (e) { /* ignora */ } });
+  document.addEventListener('enquete-enviada', () => { gravar(KEY_OK); esconder(); });
+  const start = document.getElementById('start');
+  if (start) start.addEventListener('click', () => { if (!iniciouEm) iniciouEm = Date.now(); });
+  const total = () => ['blue', 'red', 'green'].reduce((s, c) => s + (parseInt((document.getElementById('pallet-' + c + '-count') || {}).textContent, 10) || 0), 0);
+  setInterval(() => {
+    if (!podeMostrar()) return;
+    if (total() >= 3 || (iniciouEm && Date.now() - iniciouEm > 40000)) mostrar();
+  }, 1500);
+  const sim = document.getElementById('simulador');
+  addEventListener('scroll', () => {
+    if (!podeMostrar() || !iniciouEm || !sim) return;
+    if (sim.getBoundingClientRect().bottom < 0) mostrar();
+  }, { passive: true });
 })();

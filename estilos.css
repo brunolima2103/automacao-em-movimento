@@ -15,3 +15,6 @@
 @media(max-width:820px){.sim-controls .add-block{grid-column:1/-1}}
 @media(max-width:560px){.pallet-card canvas{height:64px}.canvas-wrap+.pallet-section{padding:10px}.pallet-grid{gap:6px}.piece-buttons.three button{font-size:9px}}
 @media(max-width:560px){.pallet-card figcaption small{display:none}.pallet-card figcaption>span{font-size:8px}}
+.survey-card{position:fixed;right:24px;bottom:24px;width:300px;z-index:40;background:#fff;border:1px solid #b8d8b2;border-radius:var(--radius);padding:20px 20px 18px;box-shadow:0 18px 40px #0d281b33;opacity:0;transform:translateY(16px);transition:opacity .25s,transform .25s}.survey-card.visible{opacity:1;transform:none}.survey-card .tag{color:#3f7a49;border-color:#b8d8b2;background:#eef7ec}.survey-card h3{font-size:19px;font-weight:600;margin:12px 0 6px}.survey-card p{font-size:12px;color:var(--muted);margin-bottom:14px}.survey-card .button{width:100%;font-size:12px}.survey-card-close{position:absolute;top:8px;right:10px;font-size:22px;line-height:1;color:#8a9688;padding:4px 6px}.survey-card-close:hover{color:var(--ink)}
+@media(max-width:560px){.survey-card{left:12px;right:12px;bottom:12px;width:auto;padding:16px}.survey-card h3{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.survey-card{transition:none}}
