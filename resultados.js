@@ -41,7 +41,7 @@ const RESULTADOS_RETRATO = {
     if (f || row.length) { row.push(f); rows.push(row); }
     return rows;
   }
-  // Colunas do formulário: data, perfil, facilidade, sensores, balões, recomendação, recursos, interesse, sugestão, local, planos
+  // Colunas do formulário: data, perfil, facilidade, sensores, balões, recomendação, recursos, interesse, sugestão, local, planos, idade
   function deCSV(t) {
     const rows = parseCSV(t).slice(1).filter(r => r.length > 7 && r[0]);
     // Envios de teste da equipe: anteriores a 09/12/2026 09:00 ou marcados como TESTE na sugestão.
@@ -49,7 +49,7 @@ const RESULTADOS_RETRATO = {
     const ultima = rows.length ? rows[rows.length - 1][0] : '';
     return {
       atualizado: ultima.replace(/^(\d{4})\/(\d{2})\/(\d{2}) (\d{2}:\d{2}).*$/, '$3/$2/$1 $4'),
-      linhas: validas.map(r => [r[1], +r[2], +r[3], +r[4], +r[5], (r[6] || '').replace(/, (?=[A-ZÁÉÍÓÚÂÊÔÃÕ])/g, '; '), r[7], r[10] || ''])
+      linhas: validas.map(r => [r[1], +r[2], +r[3], +r[4], +r[5], (r[6] || '').replace(/, (?=[A-ZÁÉÍÓÚÂÊÔÃÕ])/g, '; '), r[7], r[10] || '', r[11] || ''])
     };
   }
 
@@ -63,6 +63,8 @@ const RESULTADOS_RETRATO = {
     const rec = RECURSOS.map(k => [k, L.filter(r => (r[5] || '').includes(k)).length]);
     const P = L.filter(r => r[7]); const np = P.length;
     const planos = ['Já faço', 'Sim, pretendo', 'Talvez', 'Não'].map(k => [k, P.filter(r => r[7] === k).length]);
+    const I = L.filter(r => r[8]); const ni = I.length;
+    const idades = ['Menos de 15 anos', '15 a 17 anos', '18 a 24 anos', '25 anos ou mais'].map(k => [k, I.filter(r => r[8] === k).length]);
     const mediaGeral = medias.reduce((a, b) => a + b, 0) / medias.length;
     const bar = (label, val, max, txt, cls = '') => `<div class="rbar ${cls}"><span class="rbar-label">${label}</span><span class="rbar-track"><i style="width:${Math.max(2, val / max * 100)}%"></i></span><b>${txt}</b></div>`;
     box.innerHTML = `
@@ -82,7 +84,9 @@ const RESULTADOS_RETRATO = {
           <h3 class="r-h3b">Perfil de quem respondeu</h3>
           ${Object.entries(perfis).sort((a, b) => b[1] - a[1]).map(([k, v]) => bar(k.replace('Estudante de curso técnico ou superior', 'Técnico ou superior').replace('Estudante do ensino médio', 'Ensino médio').replace('Profissional da indústria', 'Indústria'), v, n, v, 'blue')).join('')}</div>
         <div class="r-card"><h3>Recursos usados no site</h3><p class="r-sub">Quantas pessoas usaram cada parte (mais de uma por pessoa)</p>
-          ${rec.map(([k, v]) => bar(k, v, n, v, 'blue')).join('')}</div>
+          ${rec.map(([k, v]) => bar(k, v, n, v, 'blue')).join('')}
+          <h3 class="r-h3b">Faixa de idade</h3><p class="r-sub">${ni ? `${ni} resposta${ni > 1 ? 's' : ''}` : 'Pergunta incluída em 10/12/2026: ainda sem respostas.'}</p>
+          ${ni ? idades.map(([k, v]) => bar(k, v, ni, v, 'blue')).join('') : ''}</div>
       </div>
       <p class="r-foot">${aoVivo ? 'Dados lidos agora da planilha da enquete' : 'Retrato das respostas'} · última resposta: ${d.atualizado}. Envios de teste da equipe não entram na conta. A enquete continua aberta: cada nova resposta muda estes números.</p>`;
   }

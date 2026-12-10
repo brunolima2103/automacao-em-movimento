@@ -13,7 +13,8 @@ const ENQUETE_CAMPOS = {
   interesse: 'entry.1944296422',
   sugestao: 'entry.1744338195',
   cidade_instituicao: 'entry.1477729393',
-  planos: 'entry.1059443489'
+  planos: 'entry.1059443489',
+  idade: 'entry.18802318'
 };
 
 (() => {
@@ -46,10 +47,10 @@ const ENQUETE_CAMPOS = {
     ev.preventDefault();
     const fd = new FormData(form);
     if (fd.get('_honey')) return;
-    const obrig = ['perfil', 'facilidade', 'entendimento_sensores', 'baloes', 'interesse', 'planos', 'recomendacao'];
+    const obrig = ['perfil', 'idade', 'facilidade', 'entendimento_sensores', 'baloes', 'interesse', 'planos', 'recomendacao'];
     const falta = obrig.filter(n => !fd.get(n));
     if (falta.length) {
-      status.textContent = 'Responda as perguntas obrigatórias (1, 2, 3, 4, 6, 7 e 8) antes de enviar.';
+      status.textContent = 'Responda as perguntas obrigatórias (1 a 5 e 7 a 9) antes de enviar.';
       status.classList.add('error');
       form.querySelector(`[name="${falta[0]}"]`).focus();
       return;
