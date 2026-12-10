@@ -7,20 +7,21 @@
   <meta name="description" content="Explore uma esteira didática com Arduino: simulador interativo, visão computacional, código, animação 3D e arquivos para construir o projeto Automação em Movimento.">
   <title>Automação em Movimento | Aprenda. Simule. Construa.</title>
   <link rel="icon" type="image/svg+xml" href="icone.svg">
-  <link rel="stylesheet" href="estilos.css?v=20261209g">
-  <script defer src="materiais.js?v=20261209g"></script>
-  <script defer src="modelos.js?v=20261209g"></script>
-  <script defer src="simulador.js?v=20261209g"></script>
-  <script defer src="visualizador.js?v=20261209g"></script>
-  <script defer src="app.js?v=20261209g"></script>
-  <script defer src="enquete.js?v=20261209g"></script>
+  <link rel="stylesheet" href="estilos.css?v=20261210c">
+  <script defer src="materiais.js?v=20261210c"></script>
+  <script defer src="modelos.js?v=20261210c"></script>
+  <script defer src="simulador.js?v=20261210c"></script>
+  <script defer src="visualizador.js?v=20261210c"></script>
+  <script defer src="app.js?v=20261210c"></script>
+  <script defer src="enquete.js?v=20261210c"></script>
+  <script defer src="resultados.js?v=20261210c"></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="header">
   <a class="brand" href="#inicio" aria-label="Automação em Movimento, início"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 31 16 9h7L12 31zm13 0L29 9h7L25 31z" fill="currentColor"/></svg><span>automação<span class="brand-small">em movimento</span></span></a>
   <button id="menu" class="menu-toggle" aria-expanded="false" aria-controls="navegacao">Menu <span>☰</span></button>
-  <nav id="navegacao" aria-label="Principal"><a href="#simulador">Simulador</a><a href="#codigo">Código</a><a href="#video">Vídeo</a><a href="#arquivos">Arquivos</a><a href="#montagem">Montagem</a><a href="#materiais">Aprender</a><a href="#enquete">Enquete</a></nav>
+  <nav id="navegacao" aria-label="Principal"><a href="#sobre">O projeto</a><a href="#simulador">Simulador</a><a href="#codigo">Código</a><a href="#video">Vídeo</a><a href="#arquivos">Arquivos</a><a href="#montagem">Montagem</a><a href="#materiais">Aprender</a><a href="#enquete">Enquete</a><a href="#resultados">Resultados</a></nav>
   <a class="header-link" href="https://github.com/brunolima2103/automacao-em-movimento" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
 </header>
 <main id="conteudo">
@@ -32,6 +33,15 @@
 </section>
 <div class="tech-strip"><div class="wrap"><span>ARDUINO UNO</span><b>+</b><span>SENSORES INFRAVERMELHOS</span><b>+</b><span>VISÃO COMPUTACIONAL</span><b>+</b><span>CORTE LASER E IMPRESSÃO 3D</span></div></div>
 
+<section class="about-section section" id="sobre"><div class="wrap">
+<div class="section-heading"><div><p class="eyebrow">SOBRE O PROJETO</p><h2>Engenharia ao alcance<br>de quem tem curiosidade.</h2></div><p>O <strong>Automação em Movimento</strong> é um projeto de extensão de estudantes de Engenharia Elétrica da UNINORTE, na disciplina APIEXT V. A ideia é simples: mostrar, com uma esteira que separa peças sozinha, como sensores, motores e programação trabalham juntos dentro de uma fábrica.</p></div>
+<div class="about-grid">
+<article class="about-card"><span class="about-num">01</span><h3>O que é</h3><p>Uma esteira didática feita em MDF cortado a laser e peças impressas em 3D, controlada por um Arduino. Sensores infravermelhos e uma câmera identificam cada peça, e uma palheta desvia as vermelhas para a rampa. Tudo o que usamos para construí-la está aberto neste site.</p></article>
+<article class="about-card"><span class="about-num">02</span><h3>O que buscamos</h3><p>Despertar o interesse pela engenharia e pela automação em estudantes e na comunidade. Queremos que quem visita o site entenda a lógica de uma máquina real, perceba que é possível construir uma e enxergue a engenharia como um caminho possível.</p></article>
+<article class="about-card"><span class="about-num">03</span><h3>Para quem</h3><p>Estudantes do ensino médio e de cursos técnicos, professores que querem um recurso para a sala de aula e qualquer pessoa curiosa sobre como as coisas funcionam. Não é preciso saber programar: basta abrir o simulador e experimentar.</p></article>
+</div>
+<div class="about-note"><p><strong>Por que um site?</strong> O projeto previa uma palestra-oficina em uma escola estadual de Manaus, suspensa por causa da fumaça das queimadas no fim de 2026. Para que o conteúdo chegasse à comunidade mesmo assim, transformamos a oficina neste laboratório virtual, gratuito e disponível a qualquer momento.</p><div class="about-actions"><a class="button primary" href="#simulador">Experimentar o simulador <span>→</span></a><a class="button outline" href="#enquete">Responder a enquete</a></div></div>
+</div></section>
 <section class="section wrap" id="simulador">
   <div class="section-heading"><div><p class="eyebrow">01 / LABORATÓRIO VIRTUAL</p><h2>Experimente antes de montar.</h2></div><p>Inicie a esteira, coloque uma peça e acompanhe a decisão dos sensores. Tudo acontece aqui no navegador.</p></div>
   <div class="sim-intro"><span><b>1</b> Inicie a esteira</span><span><b>2</b> Escolha a cor das peças</span><span><b>3</b> Explore as falhas</span><span class="simulation-label">Simulação educacional</span></div>
@@ -85,11 +95,20 @@
 <label><input type="radio" name="interesse" value="Sim" required> Sim</label>
 <label><input type="radio" name="interesse" value="Um pouco"> Um pouco</label>
 <label><input type="radio" name="interesse" value="Não"> Não</label></div></fieldset>
-<fieldset class="scale" data-low="Não recomendaria" data-high="Recomendaria muito"><legend><b>7</b> Você recomendaria o site a um colega ou professor?</legend><div class="scale-row" data-name="recomendacao"></div></fieldset>
-<fieldset><legend><b>8</b> O que podemos melhorar? <small>(opcional)</small></legend><textarea name="sugestao" rows="3" maxlength="1000" placeholder="Uma dúvida, uma sugestão ou algo que não funcionou"></textarea></fieldset>
-<fieldset><legend><b>9</b> Cidade e escola ou instituição <small>(opcional)</small></legend><input type="text" name="cidade_instituicao" maxlength="120" placeholder="Ex.: Manaus · Escola Estadual ..."></fieldset>
-<div class="survey-submit"><p class="small muted" id="survey-status" role="status">Campos 1, 2, 3, 4, 6 e 7 são obrigatórios.</p><button class="button primary" type="submit">Enviar respostas <span>→</span></button></div>
+<fieldset><legend><b>7</b> Você pensa em fazer um curso de engenharia ou técnico na área?</legend><div class="survey-options inline">
+<label><input type="radio" name="planos" value="Já faço" required> Já faço</label>
+<label><input type="radio" name="planos" value="Sim, pretendo"> Sim, pretendo</label>
+<label><input type="radio" name="planos" value="Talvez"> Talvez</label>
+<label><input type="radio" name="planos" value="Não"> Não</label></div></fieldset>
+<fieldset class="scale" data-low="Não recomendaria" data-high="Recomendaria muito"><legend><b>8</b> Você recomendaria o site a um colega ou professor?</legend><div class="scale-row" data-name="recomendacao"></div></fieldset>
+<fieldset><legend><b>9</b> O que podemos melhorar? <small>(opcional)</small></legend><textarea name="sugestao" rows="3" maxlength="1000" placeholder="Uma dúvida, uma sugestão ou algo que não funcionou"></textarea></fieldset>
+<fieldset><legend><b>10</b> Cidade e escola ou instituição <small>(opcional)</small></legend><input type="text" name="cidade_instituicao" maxlength="120" placeholder="Ex.: Manaus · Escola Estadual ..."></fieldset>
+<div class="survey-submit"><p class="small muted" id="survey-status" role="status">Campos 1, 2, 3, 4, 6, 7 e 8 são obrigatórios.</p><button class="button primary" type="submit">Enviar respostas <span>→</span></button></div>
 </form></div></section>
+
+<section class="results-section section" id="resultados"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">RESULTADOS ATÉ AGORA</p><h2>O que a comunidade<br>está dizendo.</h2></div><p>Cada pessoa que usa o simulador pode avaliar o site na enquete acima. Medimos quatro coisas: se o simulador é fácil de usar, se ajuda a entender como sensores e controlador separam as peças, se os balões explicativos ajudam e se a pessoa recomendaria o site. Também perguntamos se o projeto aumentou o interesse por engenharia, automação ou cursos técnicos, que é o objetivo principal do projeto, e se a pessoa pensa em seguir na área.</p></div>
+<div id="resultados-app" class="results-app" aria-live="polite"></div>
+</div></section>
 
 <section class="code-section section" id="codigo"><div class="wrap">
   <div class="section-heading"><div><p class="eyebrow">02 / PROGRAMAÇÃO</p><h2>O raciocínio por trás<br>de cada movimento.</h2></div><p>Leia o firmware original do Arduino e o programa Python de visão. As decisões acompanham a posição da correia, em vez de depender só do tempo.</p></div>
@@ -113,7 +132,7 @@
 <section class="learning-section section" id="materiais"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">06 / LEVE O APRENDIZADO ADIANTE</p><h2>Material para aprender e ensinar.</h2></div><p>Recursos preparados para a palestra e a oficina. Use o simulador para observar, levantar hipóteses e discutir o diagnóstico de falhas.</p></div><div class="learning-grid"><a href="palestra-oficina.pdf" target="_blank" rel="noopener" class="learning-card"><span class="learning-number">01</span><span class="tag">PALESTRA-OFICINA</span><h3>Como a<br>fábrica pensa.</h3><p>Automação, sensores e manutenção em uma apresentação didática.</p><span class="card-bottom">Abrir apresentação <b>↗</b></span></a><a href="cartilha.pdf" target="_blank" rel="noopener" class="learning-card"><span class="learning-number">02</span><span class="tag">CARTILHA · A5</span><h3>Guia da<br>esteira.</h3><p>Quatro páginas para acompanhar a atividade e revisar os conceitos.</p><span class="card-bottom">Abrir cartilha <b>↗</b></span></a><a href="exercicios.pdf" target="_blank" rel="noopener" class="learning-card"><span class="learning-number">03</span><span class="tag">ATIVIDADE · A4</span><h3>Diagnóstico<br>de falhas.</h3><p>Observe os sinais, identifique a causa e proponha uma intervenção.</p><span class="card-bottom">Abrir ficha de exercícios <b>↗</b></span></a></div><div class="about-project"><div><h3>Automação em Movimento</h3><p>Projeto de extensão de Engenharia Elétrica, UNINORTE, disciplina APIEXT V. Uma esteira didática como ponto de encontro entre automação, fabricação digital e manutenção.</p></div><div><p><strong>Projeto e desenvolvimento técnico</strong><br>Bruno Amaral de Lima</p><p><strong>Orientação</strong><br>Professor Elias Aguiar</p></div><a href="https://drive.google.com/drive/folders/1E2xNZ7PxKyd99j5_XoUQsgq5J7FHM9J8" target="_blank" rel="noopener">Consultar pasta de materiais ↗</a></div></div></section>
 </main>
 <footer><div class="wrap"><a class="brand" href="#inicio"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 31 16 9h7L12 31zm13 0L29 9h7L25 31z" fill="currentColor"/></svg><span>automação<span class="brand-small">em movimento</span></span></a><span>Manaus, Amazonas · 2026<br>Aprenda. Simule. Construa.</span><a href="https://github.com/brunolima2103/automacao-em-movimento" target="_blank" rel="noopener">Ver repositório ↗</a></div></footer>
-<aside id="survey-card" class="survey-card" hidden aria-label="Convite para a enquete"><button class="survey-card-close" type="button" aria-label="Fechar convite">×</button><span class="tag">ENQUETE · 1 MINUTO</span><h3>Gostou do simulador?</h3><p>Responda 9 perguntas rápidas e anônimas. Sua opinião ajuda a melhorar o projeto.</p><a class="button primary survey-card-go" href="#enquete">Responder enquete <span>→</span></a></aside>
+<aside id="survey-card" class="survey-card" hidden aria-label="Convite para a enquete"><button class="survey-card-close" type="button" aria-label="Fechar convite">×</button><span class="tag">ENQUETE · 1 MINUTO</span><h3>Gostou do simulador?</h3><p>Responda 10 perguntas rápidas e anônimas. Sua opinião ajuda a melhorar o projeto.</p><a class="button primary survey-card-go" href="#enquete">Responder enquete <span>→</span></a></aside>
 <dialog id="preview-dialog"><div class="dialog-bar"><strong id="preview-title">Prévia de corte</strong><button id="close-preview" aria-label="Fechar prévia">×</button></div><img id="preview-image" alt="Prévia do arquivo de corte selecionado"><a id="preview-download" class="button primary" href="#" download>Baixar SVG ↓</a></dialog>
 <div id="toast" class="toast" role="status"></div>
 <noscript><p class="noscript">Ative o JavaScript para usar o simulador, explorar o código e girar as peças em 3D. Os vídeos e downloads continuam disponíveis nesta página.</p></noscript>
