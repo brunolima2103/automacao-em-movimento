@@ -80,8 +80,7 @@ const ENQUETE_CAMPOS = {
 })();
 
 /* Card lateral convidando para a enquete.
-   Aparece depois que a pessoa usa o simulador (3 blocos nos paletes ou 40 s após INICIAR)
-   ou quando ela rola a página para além do simulador. Some se for fechado ou respondido. */
+   Aparece quando a pessoa chega ao fim do conteúdo (seção Aprender), logo antes da enquete. Some se for fechado ou respondido. */
 (() => {
   const card = document.getElementById('survey-card');
   if (!card) return;
@@ -105,13 +104,10 @@ const ENQUETE_CAMPOS = {
   const start = document.getElementById('start');
   if (start) start.addEventListener('click', () => { if (!iniciouEm) iniciouEm = Date.now(); });
   const total = () => ['blue', 'red'].reduce((s, c) => s + (parseInt((document.getElementById('pallet-' + c + '-count') || {}).textContent, 10) || 0), 0);
-  setInterval(() => {
-    if (!podeMostrar()) return;
-    if (total() >= 3 || (iniciouEm && Date.now() - iniciouEm > 40000)) mostrar();
-  }, 1500);
-  const sim = document.getElementById('simulador');
+  // Convida só depois que a pessoa percorreu o conteúdo: quando a seção "Aprender" (a última antes da enquete) aparece na tela.
+  const fim = document.getElementById('materiais');
   addEventListener('scroll', () => {
-    if (!podeMostrar() || !iniciouEm || !sim) return;
-    if (sim.getBoundingClientRect().bottom < 0) mostrar();
+    if (!podeMostrar() || !fim) return;
+    if (fim.getBoundingClientRect().top < innerHeight * 0.6) mostrar();
   }, { passive: true });
 })();

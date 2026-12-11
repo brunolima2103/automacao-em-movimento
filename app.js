@@ -174,9 +174,9 @@
   const balloonBox=$('balloons'),wrap=canvas.parentElement;
   let balloonsOn=true,balloonsOverlay=true;
   const BALLOONS=[
-    {id:'motor',title:'Motor da correia · M1',top:{b:[110,58],a:[97,171]},side:{b:[115,95],a:[145,227]}},
+    {id:'motor',title:'Motor da correia · M1',top:{b:[118,68],a:[97,171]},side:{b:[115,95],a:[145,227]}},
     {id:'ir',title:'Sensores IR · D9 e D10',top:{b:[360,335],a:[360,274]},side:{b:[250,330],a:[358,225]}},
-    {id:'cam',title:'Câmera · visão',top:{b:[300,40],a:[428,92]},side:{b:[720,55],a:[584,96]}},
+    {id:'cam',title:'Câmera · visão',top:{b:[300,58],a:[428,92]},side:{b:[720,55],a:[584,96]}},
     {id:'gate',title:'Palheta · motor Y',top:{b:[735,95],a:[600,153]},side:{b:[735,160],a:[690,232]}}
   ];
   balloonBox.innerHTML=BALLOONS.map(b=>`<div class="balloon" data-b="${b.id}"><strong>${b.title}</strong><span></span></div>`).join('');
@@ -210,7 +210,7 @@
     return t;
   }
   function placeBalloons(){
-    balloonsOverlay=wrap.clientWidth>=640;
+    balloonsOverlay=wrap.clientWidth>=600;
     wrap.classList.toggle('balloons-list',!balloonsOverlay);
     for(const b of BALLOONS){const el=balloonBox.querySelector(`[data-b="${b.id}"]`),pos=b[view==='side'?'side':'top'];
       el.style.left=balloonsOverlay?pos.b[0]/10+'%':'';el.style.top=balloonsOverlay?pos.b[1]/3.9+'%':'';}
